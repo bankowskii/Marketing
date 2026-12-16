@@ -56,3 +56,22 @@ footer#contacts p{margin-block:4vw 7vw}
  .tile:is(:hover,:focus-visible) .abGo,.pill:hover .abGo,footer a:hover .abGo,.catalogGate a:hover .abGo:before,#portfolioHeader .brand:hover svg path:first-child{translate:-2px -3px}
 }
 @media(prefers-reduced-motion:reduce){.focusPointer{display:none}}
+
+body#top .paper .coverAB>.profession{
+ visibility:visible!important;opacity:calc(1 - var(--out,0))!important;position:absolute;
+ left:50%;transform:translateX(-50%);top:calc(44% + min(11vw,17svh));z-index:3;
+ width:94%;text-align:center;margin:0;text-transform:none;
+ font:500 clamp(15px,1.42vw,26px)/1.32 Montserrat,Arial,sans-serif;letter-spacing:-.03em;color:#20232b
+}
+.profession strong{color:#2246c5;font-weight:600}
+body.aboutPage #intro .aside p{margin:0 0 1.15em;text-wrap:pretty}
+body.aboutPage #intro .aside{width:min(43%,650px)}
+@media(max-width:760px){
+ body#top .paper .coverAB>.profession{top:calc(45% + min(14vw,15svh));font-size:clamp(14px,4vw,20px)}
+ .profession strong{display:block}
+ body.aboutPage #intro .aside{width:auto}
+}
+@media(max-height:520px){
+ body#top .paper .coverAB>.profession{font-size:clamp(11px,3svh,15px);top:59%}
+ .profession strong{display:inline}
+}

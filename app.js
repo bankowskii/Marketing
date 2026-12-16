@@ -1158,8 +1158,8 @@ function portfolioMotion(){
    const enter=mix(mix(ease(phase*1.6)*(1-ease(phase-14)),1,rest),1,diag);
    const lift=ramp(0,.115);
    let x=w*mix(px,Math.sin(phi)*(small?.65:.55),rest);
-   let y=h*mix(py,(small?.24:.308)-.082*(1-depth)+.012*Math.sin(2*phi)-lift*.28,rest);
-   let s=mix(ps,(.2+.22*depth)*(1+lift),rest),ry=mix(pr,-Math.sin(phi)*54,rest),rz=mix(pt,-7*(1-depth),rest),z=mix(phase*4,depth*80,rest);
+   let y=h*mix(.31+py*.24,(small?.305:.345)-.082*(1-depth)+.012*Math.sin(2*phi)-lift*.28,rest);
+   let s=mix(ps*.57,(.2+.22*depth)*(1+lift),rest),ry=mix(pr,-Math.sin(phi)*54,rest),rz=mix(pt,-7*(1-depth),rest),z=mix(phase*4,depth*80,rest);
    const center=n<2;
    const gap=.067+(n-.5)*.063;
    let X=side*gap*w,Y=-side*gap*h*(small?.66:1);
