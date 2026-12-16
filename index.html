@@ -2,28 +2,27 @@
 <meta name="description" content="Анатолий Баньковский — эксперт по digital-маркетингу в фармацевтике и медицине. Стратегия выхода на рынок, запуск БАДов и медицинских изделий, развитие онлайн-продаж."><meta name="theme-color" content="#000000"><link rel="icon" type="image/svg+xml" href="media/ab-pointer.svg"><link rel="stylesheet" href="style.css?v=audit107"><link rel="stylesheet" href="navigation.css?v=114ab"><link rel="stylesheet" href="identity.css?v=116ab"><style>
 #abIntro{display:none}
 @media (prefers-reduced-motion:no-preference){
-#abIntro.play{display:block;position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#f6f3eb;color:#171719;cursor:pointer;animation:abSafe 1ms 3.6s forwards}
-#abIntro .abTrack{position:absolute;top:50%;left:0;width:100%;height:clamp(3px,.42vw,7px);transform:translateY(-50%);background:currentColor}
+#abIntro.play{display:block;position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#f6f3eb;color:#171719;cursor:pointer;animation:abSafe 1ms 3.9s forwards}
+#abIntro .abTrack{position:absolute;top:62%;left:0;width:100%;height:clamp(3px,.42vw,7px);transform:translateY(-50%);background:currentColor}
 #abIntro .abFill{height:100%;background:#315bff;transform:scaleX(0);transform-origin:left}
 #abIntro .abCount{position:absolute;left:7.5%;bottom:max(10%,env(safe-area-inset-bottom));display:flex;overflow:hidden;font:400 clamp(44px,min(6vw,14vh),120px)/1.08 Montserrat,Arial,sans-serif;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
 #abIntro .abCount>div{height:1.08em;width:.62em;text-align:center;white-space:pre;letter-spacing:-.04em;will-change:transform}
 #abIntro .abCount::after{content:"%";padding-right:.1em}
-#abIntro.done{animation:abOpen .76s cubic-bezier(.76,0,.24,1) forwards}
-#abIntro.done .abCount{transition:opacity .13s;opacity:0}
-#abIntro.done .abTrack{animation:abFlood .43s cubic-bezier(.72,0,.22,1) forwards;background:#315bff}
+#abIntro .abMorph{position:absolute;display:block;width:min(94vw,80vh);height:auto;aspect-ratio:18/7;bottom:45%;left:50%;transform:translateX(-50%);overflow:visible;z-index:1;pointer-events:none}
+#abIntro.done{animation:abOpen .81s cubic-bezier(.76,0,.24,1) forwards}
+#abIntro.done .abCount,#abIntro.done .abTrack{transition:opacity .18s;opacity:0}
 }
 @keyframes abSafe{to{visibility:hidden}}
-@keyframes abFlood{30%{width:.42vw;height:.42vw;left:calc(50% - .21vw)}65%{width:.42vw;height:102%;left:calc(50% - .21vw)}100%{width:100%;height:102%;left:0}}
 @keyframes abOpen{0%,55%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%);visibility:hidden}}
 </style></head>
-<body id="top"><div id="abIntro" aria-hidden="true"><div class="abTrack"><div class="abFill"></div></div><div class="abCount"><div></div><div></div><div></div></div></div>
+<body id="top"><div id="abIntro" aria-hidden="true"><svg class="abMorph" viewBox="0 0 180 70" fill="currentColor" fill-rule="evenodd" focusable="false"><path/><path/><rect fill="#315bff"/></svg><div class="abTrack"><div class="abFill"></div></div><div class="abCount"><div></div><div></div><div></div></div></div>
 <script>(()=>{
  const el=document.getElementById('abIntro');
  const replay=new URLSearchParams(location.search).get('intro')==='1';
  if(location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return el.remove();
  try{
-   if(!replay && sessionStorage.getItem('abSeen')) return el.remove();
-   sessionStorage.setItem('abSeen','1');
+   if(!replay && sessionStorage.getItem('abSeen118')) return el.remove();
+   sessionStorage.setItem('abSeen118','1');
  }catch{}
  const reels=[...el.querySelectorAll('.abCount>div')], fill=el.querySelector('.abFill');
  reels.forEach(r=>r.textContent='0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0');
@@ -37,26 +36,70 @@
  }
  events.forEach(e=>window.addEventListener(e,close,{passive:true}));
  el.addEventListener('click',close);
- timer=setTimeout(close,3500);
+ timer=setTimeout(close,3800);
  document.addEventListener('DOMContentLoaded',()=>{
    const photo=document.querySelector('.coverAB img');
    Promise.allSettled([photo?.decode?.(),document.fonts?.ready]).then(()=>ready=true);
  },{once:true});
  el.className='play';
+ const mark=el.querySelector('.abMorph');
+ const [cursor,letter,dot]=mark.children;
+ const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ // Corresponding vertices let the solid blocks open into the original AB outlines.
+ function shape(node,block,logo){
+   const pattern=/-?\d+(?:\.\d+)?/g;
+   const from=block.match(pattern).map(Number);
+   return p=>{
+     let i=0;
+     node.setAttribute('d',logo.replace(pattern,end=>{
+       const v=from[i++];
+       return (v+(Number(end)-v)*p).toFixed(2);
+     }));
+   };
+ }
+ const drawA=shape(cursor,
+   'M0 1 L56 1 L56 33 L56 67 L30 67 L14 67 L0 67 Z M23 29 L23 29 L23 29 Z',
+   'M12 1 L57 47 L38 47 L48 67 L33 67 L23 47 L1 63 Z M20 24 L18 37 L33 37 Z');
+ const drawB=shape(letter,
+   'M0 1 H56 V15 H56 V31 H56 C56 31 56 41 56 49 S56 67 56 67 H0 Z M19 49 V49 H19 C19 49 19 49 19 49 Z',
+   'M0 10 H43 V22 H14 V31 H26 C40 31 48 37 48 49 S48 67 26 67 H0 Z M14 43 V55 H26 C37 55 37 43 26 43 Z');
+ function compose(t,exit){
+   const join=ease((t-870)/540);
+   const scale=1-.29*join;
+   const offset=90-64*scale;
+   [cursor,letter,dot].forEach((part,i)=>{
+     const lift=ease((t-90*i)/390);
+     const x=62*i*(1-join)+(offset+[0,62,115][i]*scale)*join;
+     const y=67-32*(1-scale)*join;
+     part.setAttribute('transform','translate('+x+' '+y+') scale('+scale+' '+(scale*lift)+') translate(0 -67)');
+   });
+   drawA(ease((t-490)/540));
+   drawB(ease((t-555)/540));
+   const shrink=ease((t-635)/530);
+   const zoom=ease(exit/420);
+   const size=zoom?Math.max(innerWidth,innerHeight)*180/mark.getBoundingClientRect().width/scale*2.2:0;
+   dot.setAttribute('x',-size*zoom/2);
+   dot.setAttribute('y',1+54*shrink-size*zoom/2);
+   dot.setAttribute('width',56-44*shrink+size*zoom);
+   dot.setAttribute('height',66-54*shrink+size*zoom);
+ }
  const start=performance.now();
  function tick(now){
    const t=Math.max(0,now-start);
-   const p=Math.min(1,t/1250);
-   if(p===1 && (ready || t>=1820)) finish ??= t;
+   const p=Math.min(1,t/1570);
+   if(p===1 && (ready || t>=2090)) finish ??= t;
    const value=finish ? 94+6*Math.min(1,(t-finish)/170) : 94*p*p*(3-2*p);
+   const exit=finish?t-finish-315:0;
+   compose(t,exit);
    fill.style.transform='scaleX('+value/100+')';
    reels.forEach((r,i)=>{
      const unit=10**(2-i), n=Math.floor(value/unit);
      const roll=Math.max(0,value-n*unit-unit+1);
      r.style.transform='translateY('+(-100*(n%10+roll))+'%)';
    });
-   if(value<100) frame=requestAnimationFrame(tick);
-   else setTimeout(()=>{if(el.isConnected){el.classList.add('done');setTimeout(close,800)}},130);
+   if(exit>0) el.classList.add('done');
+   if(exit<850) frame=requestAnimationFrame(tick);
+   else close();
  }
  frame=requestAnimationFrame(tick);
 })();</script>
