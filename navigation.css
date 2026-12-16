@@ -125,3 +125,9 @@ body.aboutPage .paper{padding-top:68px!important}
   body>header#portfolioHeader>#menu.modeSwitch:before{transition:none!important}
 }
 
+
+body#top>header#portfolioHeader>.brand{border:0!important;border-radius:0;width:clamp(46px,5vw,68px)!important}
+body#top>header#portfolioHeader>.brand svg{width:100%!important;height:auto!important}
+body#top>header#portfolioHeader>.brand:after{display:none}
+body.aboutPage #intro .aside .pill{margin-top:0}
+@media(max-width:740px){body#top>header#portfolioHeader>.brand{width:38px!important}}
