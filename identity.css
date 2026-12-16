@@ -1,0 +1,58 @@
+:root{--ab:#315bff;--pointer:url("media/ab-cursor.svg")}
+::selection{background:var(--ab);color:white}
+body.aboutPage{--accent:#809eff}
+body#top #readline{background:var(--ab);z-index:50001}
+body#top a:focus-visible,body#top button:focus-visible{outline:2px solid #82a2ff;outline-offset:3px}
+body#top .coverAB .logoSeal:before,body#top .coverAB .logoSeal:after{display:none}
+body#top .coverAB .logoSeal svg{width:93%;height:auto}
+.paper .sequence .focusPointer,.abGo,.paper .scrollCue i,.paper .catalogGate .abGo:before,
+.aboutPage .num:before,.aboutPage #work li a:is(:hover,:focus-visible):after,
+#contacts:after,#reader .caseStory h3:before{
+ background:currentColor;-webkit-mask:var(--pointer) center/contain no-repeat;mask:var(--pointer) center/contain no-repeat
+}
+.paper .sequence .focusPointer{
+ position:absolute;left:50%;top:50%;width:min(24vw,24svh);aspect-ratio:58/68;
+ z-index:110;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(0)
+}
+.paper .workIntro em,.paper .horizon em{color:var(--ab)}
+body#top .paper .workIntro{font-size:min(3.05vw,5.6svh);line-height:1.04;top:max(86px,16svh)}
+.paper .scrollCue i{width:14px;height:17px;color:var(--ab);transform:rotate(155deg)}
+.abGo,#reader .caseStory h3:before{display:inline-block;width:.85em;height:1em;vertical-align:-.1em}
+.paper .catalogGate .abGo{display:grid;place-items:center;mask:none;-webkit-mask:none;background:white;color:var(--ab);width:40px;height:40px;vertical-align:middle}
+.paper .catalogGate .abGo:before{content:"";width:18px;height:21px}
+#reader .caseStory h3:before{content:"";color:var(--ab);margin-right:.35em;width:.64em;height:.75em}
+#projectCount:after,.aboutPage h2:before,#reader .briefDate span:before,.aboutPage .num:after{
+ content:"";display:inline-block;width:.54em;height:.54em;background:var(--ab);vertical-align:.04em;margin-right:.65em
+}
+#projectCount:after{margin:0 0 0 .14em;width:.19em;height:.19em;vertical-align:baseline}
+#reader .briefDate span:before{background:#799aff}
+body.aboutPage .num{transform:none;width:fit-content;-webkit-text-stroke-color:#8ba3ff;font-size:24vw;letter-spacing:-.06em}
+body.aboutPage .num:before{content:"";position:absolute;left:.176em;top:.295em;width:.196em;height:.23em;color:var(--ab);-webkit-text-stroke:0}
+body.aboutPage .num:after{position:static;transform:none;width:.088em;height:.088em;border:0;border-radius:0;margin:0 0 0 .085em;vertical-align:baseline}
+.aboutPage #work li a:is(:hover,:focus-visible):after{content:"";width:17px;height:20px;flex:none}
+body.aboutPage .pill{background:var(--ab);color:white;border-color:transparent}
+body.aboutPage .pill:hover{background:white;color:#14265e}
+#contacts{isolation:isolate;position:relative;overflow:clip}
+#contacts:after{content:"";position:absolute;pointer-events:none;z-index:-1;right:-8%;top:8%;color:white;opacity:.07;width:min(34vw,560px);aspect-ratio:58/68}
+footer#contacts:after{color:var(--ab);opacity:.2}
+#contacts .abSign{display:block;width:clamp(74px,9vw,150px);margin:0 auto clamp(24px,3vw,54px);color:white;line-height:0}
+#contacts .abSign svg{display:block;width:100%;height:auto}
+#catalog #contacts .abSign svg path:last-child{fill:#a8c0ff}
+footer#contacts .abSign{margin:5vw auto 0}
+footer#contacts p{margin-block:4vw 7vw}
+@media(max-width:760px){
+ body#top .paper .workIntro{font-size:min(7.5vw,5.4svh);top:max(80px,12svh);width:80%;text-wrap:balance}
+ body#top .paper .workIntro br{display:none}
+ body.aboutPage .num{font-size:34vw}
+ #contacts:after{width:52vw;right:-17%}
+ footer#contacts .abSign{margin:8vw var(--edge)}
+ footer#contacts p{margin-bottom:12vw}
+}
+@media(max-width:760px) and (min-aspect-ratio:3/4){
+ body#top .paper .workIntro{top:calc(50% - .55em);left:2%;font-size:2.55vw;width:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tile .abGo,.pill .abGo,footer .abGo,.catalogGate .abGo:before,#portfolioHeader .brand svg path:first-child{transition:translate .22s ease}
+ .tile:is(:hover,:focus-visible) .abGo,.pill:hover .abGo,footer a:hover .abGo,.catalogGate a:hover .abGo:before,#portfolioHeader .brand:hover svg path:first-child{translate:-2px -3px}
+}
+@media(prefers-reduced-motion:reduce){.focusPointer{display:none}}
