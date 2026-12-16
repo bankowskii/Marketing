@@ -57,21 +57,47 @@ footer#contacts p{margin-block:4vw 7vw}
 }
 @media(prefers-reduced-motion:reduce){.focusPointer{display:none}}
 
-body#top .paper .coverAB>.profession{
- visibility:visible!important;opacity:calc(1 - var(--out,0))!important;position:absolute;
- left:50%;transform:translateX(-50%);top:calc(44% + min(11vw,17svh));z-index:3;
- width:94%;text-align:center;margin:0;text-transform:none;
- font:500 clamp(15px,1.42vw,26px)/1.32 Montserrat,Arial,sans-serif;letter-spacing:-.03em;color:#20232b
-}
-.profession strong{color:#2246c5;font-weight:600}
+
 body.aboutPage #intro .aside p{margin:0 0 1.15em;text-wrap:pretty}
 body.aboutPage #intro .aside{width:min(43%,650px)}
+@media(max-width:760px){body.aboutPage #intro .aside{width:auto}}
+
+/* Independent name, project ribbon and positioning on the opening screen. */
+body#top .paper .coverAB>h1{
+ position:absolute!important;top:calc(20% + 48px);left:50%;transform:translate(-50%,-50%)!important;
+ width:100%;margin:0;padding:0;font-size:min(10.3vw,12svh);line-height:.95
+}
+body#top .paper .coverAB>h1>span,body#top .paper .coverAB>h1>em{white-space:nowrap!important}
+body#top .paper .coverAB>h1 img{width:1em!important;height:1em!important;min-width:0!important;margin-left:.16em!important}
+body#top .paper .coverAB>h1 .logoSeal{width:min(59vw,46svh)!important;height:auto!important;aspect-ratio:128/70}
+body#top .paper .coverAB>h1 .logoSeal svg{height:auto!important;width:100%!important}
+.heroRole{
+ position:absolute;bottom:max(8svh,48px);left:4%;width:92%;z-index:1;
+ display:grid;justify-items:center;gap:clamp(7px,1.3svh,16px);
+ color:#16171b;text-align:center;font-family:Montserrat,Arial,sans-serif;pointer-events:none
+}
+.roleField{display:flex;align-items:center;gap:1em;color:#2544ac;font-size:clamp(10px,.9vw,15px);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.roleField i{width:.56em;height:.56em;background:var(--ab)}
+body#top .heroRole p{margin:0;max-width:none;color:inherit;font:400 min(5.1vw,6.6svh)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+.heroRole em{color:#254ee2;white-space:nowrap}
+.roleMarket{font-size:clamp(14px,1.36vw,22px);font-weight:500;line-height:1.35;letter-spacing:-.027em;text-wrap:balance;color:#40424c}
 @media(max-width:760px){
- body#top .paper .coverAB>.profession{top:calc(45% + min(14vw,15svh));font-size:clamp(14px,4vw,20px)}
- .profession strong{display:block}
- body.aboutPage #intro .aside{width:auto}
+ body#top .paper .coverAB>h1{font-size:min(13.6vw,11.8svh);top:calc(18% + 50px)}
+ body#top .paper .coverAB>h1 img{width:1.15em!important;height:1.15em!important}
+ body#top .paper .coverAB>h1 .logoSeal{width:74vw!important}
+ .roleField{font-size:clamp(9px,2.4vw,12px);letter-spacing:.1em;gap:.8em}
+ body#top .heroRole p{font-size:min(7.05vw,5.9svh)}
+ .roleMarket{font-size:clamp(13px,3.8vw,18px);max-width:31ch}
 }
 @media(max-height:520px){
- body#top .paper .coverAB>.profession{font-size:clamp(11px,3svh,15px);top:59%}
- .profession strong{display:inline}
+ .heroRole{bottom:4%;gap:4px}
+ .roleField{font-size:9px}
+ body#top .heroRole p{font-size:min(6.6vw,6svh)}
+ .roleMarket{font-size:12px;max-width:none}
+ body#top .paper .coverAB>h1{font-size:min(10vw,9svh);top:calc(15% + 56px)}
+ body#top .paper .coverAB .scrollCue{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body#top .paper .coverAB>h1{top:38%}
+ .heroRole{bottom:14%}
 }

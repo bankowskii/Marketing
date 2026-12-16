@@ -1085,7 +1085,7 @@ paint();route();
 
 
 function portfolioMotion(){
- const track=$('.sequence'),intro=$('.workIntro'),title=cover.querySelector('h1'),job=$('.profession'),cue=$('.scrollCue'),horizon=$('.horizon');
+ const track=$('.sequence'),intro=$('.workIntro'),title=cover.querySelector('h1'),job=$('.heroRole'),cue=$('.scrollCue'),horizon=$('.horizon');
  // The animated ribbon uses the same fully composed artwork as the sorted case cards.
  const projects=order.slice(0,16);
  const strip=projects.map(i=>{
@@ -1144,7 +1144,16 @@ function portfolioMotion(){
   horizon.style.opacity=gate.style.opacity=row*(1-dark);
   gate.inert=row*(1-dark)<.6;
   document.body.classList.toggle('night',p>.735);
-  title.style.opacity=job.style.opacity=1-ramp(.06,.22);
+  // Keep the strip between the actual text bounds, including wrapped mobile lines.
+  const exit=ramp(.015,.112),release=ramp(.112,.22);
+  title.style.opacity=job.style.opacity=1-exit;
+  const pad=Math.max(8,h*.016);
+  const ceiling=title.offsetTop+title.offsetHeight/2+pad;
+  const floor=job.offsetTop-pad;
+  const band=Math.max(0,floor-ceiling);
+  const mid=(ceiling+floor-h)/2;
+  const fit=Math.min(1,band/(base*.59));
+  track.style.clipPath=release>=1?'none':'inset('+ceiling*(1-release)+'px 0 '+(h-floor)*(1-release)+'px)';
   title.style.filter=small?'none':'blur('+(Math.sin(Math.PI*ramp(.06,.22))*10)+'px)';
   cover.style.setProperty('--out',ramp(.06,.22));
   cue.style.opacity=1-ramp(0,.08);
@@ -1156,10 +1165,10 @@ function portfolioMotion(){
    const [px,py,ps,pr,pt]=ribbon(phase);
    const phi=d*Math.PI/8+t*.28+p*12,depth=(1+Math.cos(phi))*.5;
    const enter=mix(mix(ease(phase*1.6)*(1-ease(phase-14)),1,rest),1,diag);
-   const lift=ramp(0,.115);
+   const lift=ramp(.112,.24);
    let x=w*mix(px,Math.sin(phi)*(small?.65:.55),rest);
-   let y=h*mix(.31+py*.24,(small?.305:.345)-.082*(1-depth)+.012*Math.sin(2*phi)-lift*.28,rest);
-   let s=mix(ps*.57,(.2+.22*depth)*(1+lift),rest),ry=mix(pr,-Math.sin(phi)*54,rest),rz=mix(pt,-7*(1-depth),rest),z=mix(phase*4,depth*80,rest);
+   let y=mid*(1-lift)+band*mix((py-.045)*.55,.29*(depth-.5)+.035*Math.sin(2*phi),rest);
+   let s=mix(ps*.62,(.22+.24*depth)*(1+lift),rest)*mix(fit,1,lift),ry=mix(pr,-Math.sin(phi)*54,rest),rz=mix(pt,-7*(1-depth),rest),z=mix(phase*4,depth*80,rest);
    const center=n<2;
    const gap=.067+(n-.5)*.063;
    let X=side*gap*w,Y=-side*gap*h*(small?.66:1);
