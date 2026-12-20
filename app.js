@@ -70,7 +70,7 @@ async function start(v){
    try{
     const data=await Promise.all([0,1,2].map(async n=>{let r=await fetch('event'+n+'.bin');if(!r.ok)throw Error();return r.arrayBuffer()}));
     v.src=URL.createObjectURL(new Blob(data,{type:'video/mp4'}));
-   }catch{v.src='https://www.enterestet.com/upload/video/ee2026_short_2.mp4'}
+   }catch{delete v.dataset.busy;v.poster='hall.webp';return}
   }else if(v.dataset.video==='beauty.mp4'){
    try{
     const data=await Promise.all(Array.from({length:8},async(_,n)=>{const r=await fetch('beauty'+n+'.bin');if(!r.ok)throw Error();return r.arrayBuffer()}));
@@ -164,15 +164,16 @@ let guest=0;
 clips.forEach((clip,i)=>clip.onclick=()=>{guest=i;covers[1].style.clipPath=i?'none':'inset(0 100% 0 0)';clips.forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)));$('.clinicLegend b').textContent=clip.textContent;$('.clinicLegend span').textContent='0'+(i+1)+' / 02';cinema.setAttribute('aria-label','Смотреть видео — '+clip.textContent)});
 cinema.onclick=()=>showGuest(guest);
 $('.dayPlay').onclick=()=>showGuest(2);
+function externalPreview(host,thumb,service){
+ const poster=document.createElement('img'),description=document.createElement('p');
+ poster.src=thumb;poster.alt='';
+ description.textContent='Видео откроется на сайте '+service+' в новой вкладке. Там действуют правила обработки данных этого сервиса.';
+ host.replaceChildren(poster,description);
+}
 function showGuest(n){
  const id=n===2?'CSJedwBuBf8':clips[n].dataset.clip;
- const f=document.createElement('iframe');
- f.title=$('#guestName').textContent=(n===2?'День красоты':clips[n].textContent)+' · Реформа';
- f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
- f.allowFullscreen=true;
- f.referrerPolicy='strict-origin-when-cross-origin';
- f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
- $('.guestFilm').replaceChildren(f);
+ $('#guestName').textContent=(n===2?'День красоты':clips[n].textContent)+' · Реформа';
+ externalPreview($('.guestFilm'),n===2?'day.avif':covers[n].getAttribute('src'),'YouTube');
  player.querySelector('a').href='https://youtu.be/'+id;
  player.showModal();
 };
@@ -1232,12 +1233,10 @@ window.addEventListener('popstate',()=>{if(artView.open)artView.close()});
 
 const igView=$('#igView'),igBody=igView.querySelector('section');
 for(const btn of all('.igCard'))btn.onclick=()=>{
- const id=btn.dataset.clip,iframe=document.createElement('iframe');
- iframe.title=$('#igName').textContent=btn.querySelector('strong').textContent;
+ const id=btn.dataset.clip;
+ $('#igName').textContent=btn.querySelector('strong').textContent;
  igView.querySelector('a').href='https://www.instagram.com/martinex_official/reel/'+id+'/';
- iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
- iframe.src='https://www.instagram.com/reel/'+id+'/embed/';
- igBody.replaceChildren(iframe);
+ externalPreview(igBody,btn.querySelector('img').getAttribute('src'),'Instagram');
  igView.showModal();
 };
 igView.querySelector('button').onclick=()=>igView.close();

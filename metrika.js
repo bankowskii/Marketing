@@ -7,7 +7,10 @@
       !/^\/Marketing\/(?:index\.html)?$/.test(location.pathname) ||
       document.querySelector('#ab-analytics')) return;
 
-  const key = 'ab-marketing-metrika-v1';
+  const key = 'ab-marketing-analytics';
+  const version = '2026-12-20';
+  const ttl = 180 * 86400000;
+  let memory = null, expiryTimer, deadline = 0;
   const reader = document.getElementById('reader');
   const footer = document.querySelector('.endBar');
   const title = document.getElementById('caseTitle');
@@ -21,7 +24,7 @@
   const query = new URLSearchParams(location.search);
   for (const k of ['utm_source','utm_medium','utm_campaign','utm_content']) {
     const v = query.get(k);
-    if (v && /^[a-z0-9_-]{1,64}$/i.test(v)) landing.searchParams.set(k, v);
+    if (v && /^[a-z0-9_-]{1,64}$/i.test(v) && !/\d{7}/.test(v)) landing.searchParams.set(k, v);
   }
 
   let running = false, current = '', seen = '', previous = '', lastCase = '';
@@ -29,8 +32,9 @@
   panel.id = 'ab-analytics';
   panel.setAttribute('aria-label', 'Настройки аналитики');
   panel.setAttribute('role', 'region');
-  panel.innerHTML = '<p>Разрешить Яндекс Метрику?</p>' +
-    '<p>С помощью cookie и данных о браузере Яндекс посчитает посещения, открытия кейсов и нажатия на контакты. Решение можно изменить внизу страницы. <a href="https://yandex.ru/legal/confidential/ru/" target="_blank" rel="noopener noreferrer">Как обрабатываются данные</a></p>' +
+  panel.innerHTML = '<p>Разрешить аналитику?</p>' +
+    '<p>Яндекс Метрика использует cookie, IP-адрес и данные браузера, чтобы подсчитать визиты, открытия кейсов и нажатия на контакты. Решение действует 180 дней. Его можно изменить внизу страницы.</p>' +
+    '<p><a href="consent.html" target="_blank" rel="noopener noreferrer">Согласие на обработку данных</a> · <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика</a></p>' +
     '<div><button type="button" value="yes">Разрешить</button><button type="button" value="no">Отказаться</button></div>';
   const styles = document.createElement('style');
   styles.textContent = [
@@ -49,12 +53,31 @@
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.id = 'ab-change-analytics';
-  settings.textContent = 'Аналитика';
+  settings.textContent = 'Настройки cookie';
   settings.setAttribute('aria-controls', panel.id);
   footer.append(settings);
 
   function choice() {
-    try { return localStorage.getItem(key); } catch { return null; }
+    let value = memory;
+    try {
+      const raw = localStorage.getItem(key);
+      if (!memory && raw !== null) value = JSON.parse(raw);
+    } catch {}
+    if (value?.version !== version || !Number.isSafeInteger(value.at) ||
+        value.at > Date.now() || Date.now() - value.at >= ttl) return null;
+    deadline = value.at + ttl;
+    return ['yes','no'].includes(value.result) ? value.result : null;
+  }
+  function stop() {
+    running = false;
+    clearTimeout(expiryTimer);
+    location.reload();
+  }
+  function verify() {
+    if (!running) return;
+    if (choice() !== 'yes') { stop(); return; }
+    clearTimeout(expiryTimer);
+    expiryTimer = setTimeout(verify, Math.min(2147000000, Math.max(10, deadline - Date.now())));
   }
   function place() {
     const host = reader.open ? reader : document.body;
@@ -92,25 +115,38 @@
 
     window.ym(id, 'init', {ssr:true, defer:true, accurateTrackBounce:true, url:landing.href,
       trackHash:false, trackLinks:false, clickmap:false, webvisor:false, sendTitle:false,
-      disableYtm:true, ecommerce:false});
+      disableYtm:true, ecommerce:false, params:{ analytics_consent:version }});
+    verify();
     refresh();
   }
   function decide(value) {
     const allow = value === 'yes';
     panel.hidden = true;
-    try { localStorage.setItem(key, allow ? 'yes' : 'no'); } catch {}
+    if (allow && running && choice() === 'yes') return;
+    const record = { version, result:allow ? 'yes' : 'no', at:Date.now() };
+    try { localStorage.setItem(key, JSON.stringify(record)); memory = null; }
+    catch { memory = record; }
     if (allow) start();
-    else if (running) { running = false; location.reload(); }
+    else if (running) stop();
   }
-  settings.onclick = () => { panel.hidden = false; panel.querySelector('button').focus(); };
+  settings.onclick = () => {
+    const active = choice();
+    panel.querySelector('p').textContent = active === 'yes' ? 'Аналитика разрешена' : active === 'no' ? 'Аналитика отключена' : 'Разрешить аналитику?';
+    panel.querySelector('[value="no"]').textContent = active === 'yes' ? 'Отозвать согласие' : 'Отказаться';
+    panel.querySelector('[value="yes"]').textContent = active === 'yes' ? 'Оставить' : 'Разрешить';
+    panel.hidden = false;
+    panel.querySelector('button').focus();
+  };
   for (const button of panel.querySelectorAll('button')) button.onclick = () => decide(button.value);
   const observer = new MutationObserver(refresh);
   observer.observe(reader, { attributes:true, attributeFilter:['open'] });
   observer.observe(title, { childList:true });
-  document.addEventListener('visibilitychange', refresh);
+  document.addEventListener('visibilitychange', () => { verify(); refresh(); });
+  window.addEventListener('pageshow', verify);
   window.addEventListener('storage', e => {
     if (e.key === key || e.key === null) {
-      if (running && choice() !== 'yes') { running = false; location.reload(); }
+      memory = null;
+      if (running && choice() !== 'yes') stop();
       else if (!running && choice() === 'yes') { panel.hidden = true; start(); }
       else panel.hidden = choice() === 'no';
     }
