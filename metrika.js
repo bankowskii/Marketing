@@ -84,7 +84,11 @@
     if (panel.parentNode !== host) host.append(panel);
   }
   function goal(name, data) {
-    if (running) window.ym(id, 'reachGoal', name, data);
+    if (!running) return;
+    // The event report is available independently of goal registration.
+    const project = name === 'case_open' ? current : (lastCase || 'none');
+    window.ym(id, 'params', { portfolio_events: { [name]: project } });
+    window.ym(id, 'reachGoal', name, data);
   }
   function refresh() {
     place();
